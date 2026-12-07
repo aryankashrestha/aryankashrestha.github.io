@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aryanka Shrestha Portfolio</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#10181D}a:hover{color:#1D4ED8}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="background: #F2F4F5; color: #10181D; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.55; display: flex; flex-direction: column; min-height: 1400px">
+
+<!-- Header with tabs -->
+<div style="border-bottom: 1px solid #C9D1D6">
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; min-height: 72px">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 18px">Aryanka Shrestha</div>
+<nav aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 4px 8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button type="button" onClick="{{ t.pick }}" aria-current="{{ t.current }}" style="min-height: 44px; padding: 0 12px; border: 0; border-bottom: 2px solid {{t.line}}; border-radius: 0; background: transparent; color: {{t.fg}}; font-family: 'JetBrains Mono', monospace; font-size: 13px; cursor: pointer">{{t.label}}</button>
+</sc-for>
+</nav>
+</div>
+</div>
+
+<div style="flex: 1 1 auto">
+
+<!-- ABOUT -->
+<sc-if value="{{ isAbout }}" hint-placeholder-val="{{ true }}">
+<div style="max-width: 1120px; margin: 0 auto; padding: 88px 24px 72px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: {{accent}}">Mechanical engineering portfolio</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(44px, 8vw, 88px); line-height: 0.98; letter-spacing: -0.03em; text-wrap: balance">Aryanka Shrestha</h1>
+<p style="margin: 0; max-width: 560px; font-size: 20px; line-height: 1.5; color: #3B4852">Design, analysis, manufacturing and testing. I model a part, build it, break it, and report where the test and the model disagree.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<button type="button" onClick="{{ goContact }}" style="min-height: 48px; padding: 0 24px; border: 1px solid #10181D; border-radius: 2px; background: #10181D; color: #F2F4F5; font-family: 'JetBrains Mono', monospace; font-size: 14px; cursor: pointer">Get in touch</button>
+<button type="button" onClick="{{ goProjects }}" style="min-height: 48px; padding: 0 24px; border: 1px solid #10181D; border-radius: 2px; background: transparent; color: #10181D; font-family: 'JetBrains Mono', monospace; font-size: 14px; cursor: pointer">See projects</button>
+</div>
+</div>
+<div style="flex: 0 1 340px; min-width: 0; width: 100%; font-size: 14px">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 2px solid #10181D; border-bottom: 1px solid #C9D1D6"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #55626B">School</span><span style="text-align: right">University of Maryland</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #C9D1D6"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #55626B">Degree</span><span style="text-align: right">B.S. Mechanical Engineering</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #C9D1D6"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #55626B">Graduating</span><span style="text-align: right">Expected May 2029</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #C9D1D6"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #55626B">Based in</span><span style="text-align: right">Hanover, MD</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #C9D1D6"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #55626B">Status</span><span style="text-align: right">Seeking internships and co-ops</span></div>
+</div>
+</div>
+
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px 72px; box-sizing: border-box">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px">
+<figure style="margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="height: 420px; box-sizing: border-box; padding: 16px; background: #FFFFFF; border: 1px solid #C9D1D6; display: flex; align-items: center; justify-content: center"><img src="./assets/f09eacb0d8785c85ab3c4bc4131bc77f.jpg" alt="CAD of the assembled two-cylinder engine on its base plate" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto"></div>
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #55626B">Two-cylinder in-line nitro engine, assembled (ENME 272, SolidWorks)</figcaption>
+</figure>
+<figure style="margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="height: 420px; box-sizing: border-box; padding: 16px; background: #FFFFFF; border: 1px solid #C9D1D6; display: flex; align-items: center; justify-content: center"><img src="./assets/1608a988a9f27c5da1f578a7d4799259.jpg" alt="Exploded view of the engine assembly" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto"></div>
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #55626B">The same engine, exploded view</figcaption>
+</figure>
+</div>
+</div>
+
+<div style="border-top: 1px solid #C9D1D6">
+<div style="max-width: 1120px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px 64px">
+<div style="flex: 0 1 300px; min-width: 0">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance">An engineer who tests what she designs</h2>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; max-width: 680px; display: flex; flex-direction: column; gap: 20px; color: #3B4852">
+<p style="margin: 0">I am a <strong style="font-weight: 600; color: #10181D">Mechanical Engineering student</strong> based in Hanover, MD, working toward my <strong style="font-weight: 600; color: #10181D">B.S. in Mechanical Engineering at the University of Maryland, College Park</strong>. I have professional experience in data center infrastructure and software, with a focus in mechanical design, simulation, and testing to failure.</p>
+<p style="margin: 0">Since August 2026, I have worked as a <strong style="font-weight: 600; color: #10181D">Data Center Technician at Microsoft</strong>, where I maintain more than 50 liquid-cooled servers on rack-level Coolant Distribution Units and run 15+ daily diagnostics and hardware replacements across server and network infrastructure in large-scale production. I am also working on the <strong style="font-weight: 600; color: #10181D">Terrapin Rocket Team's</strong> first in-house nose cone project.</p>
+<p style="margin: 0">Before that, I was a <strong style="font-weight: 600; color: #10181D">Software Engineering Intern at Chiron Technology Services</strong> from October 2024 to May 2025, where I designed and built an internal IP management system for 100+ entries that improved operational workflows by 25%. In my engineering courses I design, build and break things: a <strong style="font-weight: 600; color: #10181D">two-cylinder engine</strong> in SolidWorks, an <strong style="font-weight: 600; color: #10181D">oak truss and a pine I-beam</strong> tested to failure, and an <strong style="font-weight: 600; color: #10181D">autonomous robotic vehicle</strong>. I write up where the test and the model disagree, and what I would change next.</p>
+<p style="margin: 0">Before college, I was the <strong style="font-weight: 600; color: #10181D">Team Leader of my FIRST Robotics team</strong>, where I led 15 members to <strong style="font-weight: 600; color: #10181D">1st place in the Hopper Division at the FIRST Robotics World Championship</strong>, coordinating design, fabrication and troubleshooting. I am also a member of <strong style="font-weight: 600; color: #10181D">Alpha Omega Epsilon</strong>, an engineering sorority at UMD. I am seeking <strong style="font-weight: 600; color: #10181D">engineering internship and co-op opportunities</strong>.</p>
+</div>
+</div>
+</div>
+
+<div style="background: #E6EAEC; border-top: 1px solid #C9D1D6">
+<div style="max-width: 1120px; margin: 0 auto; padding: 72px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #55626B">Skills and tools</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em">What I can do</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 48px">
+<sc-for list="{{whatIDo}}" as="w" hint-placeholder-count="6">
+<div style="display: flex; gap: 20px; padding: 24px 0; border-top: 1px solid #B3BDC4">
+<div style="flex: 0 0 32px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: {{accent}}">{{w.n}}</div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 6px"><h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 20px">{{w.title}}</h3><p style="margin: 0; color: #3B4852">{{w.text}}</p></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- PROJECTS -->
+<sc-if value="{{ isProjectsIndex }}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 1120px; margin: 0 auto; padding: 72px 24px 24px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #55626B">Selected engineering projects</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em">Design, build, test</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{filters}}" as="c" hint-placeholder-count="4">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.pressed }}" style="min-height: 44px; padding: 0 18px; border: 1px solid #10181D; border-radius: 2px; background: {{c.bg}}; color: {{c.fg}}; font-family: 'JetBrains Mono', monospace; font-size: 13px; cursor: pointer">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="max-width: 1120px; margin: 0 auto; padding: 24px 24px 72px; box-sizing: border-box">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 40px 28px">
+<sc-for list="{{cards}}" as="p" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 14px; min-width: 0; border-top: 2px solid #10181D; padding-top: 14px">
+<div style="height: 300px; box-sizing: border-box; padding: 12px; background: #FFFFFF; border: 1px solid #C9D1D6; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<img src="{{p.thumb}}" alt="{{p.thumbAlt}}" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto">
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px"><span style="color: {{accent}}">{{p.tag}}</span><span style="color: #55626B">{{p.course}} / {{p.when}}</span></div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em">{{p.name}}</h3>
+<p style="margin: 0; color: #3B4852">{{p.summary}}</p>
+<div style="display: flex; flex-direction: column; font-size: 14px">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid #C9D1D6"><span style="color: #55626B">{{p.m1l}}</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">{{p.m1v}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid #C9D1D6"><span style="color: #55626B">{{p.m2l}}</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">{{p.m2v}}</span></div>
+</div>
+<div>
+<button type="button" onClick="{{ p.open }}" aria-label="{{p.ariaLabel}}" style="min-height: 44px; padding: 0 20px; border: 1px solid #10181D; border-radius: 2px; background: #10181D; color: #F2F4F5; font-family: 'JetBrains Mono', monospace; font-size: 13px; cursor: pointer">Learn more</button>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isProjectDetail }}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 1120px; margin: 0 auto; padding: 40px 24px 0; box-sizing: border-box">
+<button type="button" onClick="{{ backToProjects }}" style="min-height: 44px; padding: 0 20px; border: 1px solid #10181D; border-radius: 2px; background: transparent; color: #10181D; font-family: 'JetBrains Mono', monospace; font-size: 13px; cursor: pointer">Back to all projects</button>
+</div>
+<div style="max-width: 1120px; margin: 0 auto; padding: 0 24px 72px; box-sizing: border-box">
+<sc-for list="{{detailList}}" as="p" hint-placeholder-count="1">
+<div style="display: flex; flex-direction: column; gap: 28px; padding: 40px 0; border-top: 1px solid #C9D1D6">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 48px">
+<div style="flex: 0 1 180px; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<span style="color: {{accent}}">{{p.tag}}</span>
+<span style="color: #55626B">{{p.when}}</span>
+<span style="color: #55626B">{{p.course}}</span>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 28px; line-height: 1.2; letter-spacing: -0.01em">{{p.name}}</h3>
+<p style="margin: 0; max-width: 560px; color: #3B4852">{{p.blurb}}</p>
+<p style="margin: 0; max-width: 560px; color: #3B4852">{{p.result}}</p>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #55626B">{{p.stack}}</div>
+</div>
+<div style="flex: 0 1 300px; min-width: 0; width: 100%; display: flex; flex-direction: column; font-size: 14px">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid #C9D1D6"><span style="color: #55626B">{{p.m1l}}</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">{{p.m1v}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid #C9D1D6"><span style="color: #55626B">{{p.m2l}}</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">{{p.m2v}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid #C9D1D6"><span style="color: #55626B">{{p.m3l}}</span><span style="font-family: 'JetBrains Mono', monospace; text-align: right">{{p.m3v}}</span></div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0 40px">
+<sc-for list="{{p.details}}" as="d" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 16px 0; border-top: 1px solid #C9D1D6; min-width: 0">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55626B">{{d.l}}</div>
+<div style="color: #3B4852">{{d.t}}</div>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 24px">
+<sc-for list="{{p.tables}}" as="t" hint-placeholder-count="1">
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #55626B">{{t.title}}</div>
+<div style="overflow-x: auto; max-width: 100%">
+<div style="display: grid; grid-template-columns: {{t.grid}}; min-width: 460px; border-top: 2px solid #10181D; font-size: 14px">
+<sc-for list="{{t.cells}}" as="c" hint-placeholder-count="6">
+<div style="padding: 10px 12px; border-bottom: 1px solid #C9D1D6; background: {{c.bg}}; font-family: {{c.font}}; font-weight: {{c.w}}; min-width: 0; overflow-wrap: anywhere">{{c.v}}</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+<sc-for list="{{p.videos}}" as="v" hint-placeholder-count="1">
+<figure style="margin: 0; min-width: 0; max-width: 900px; display: flex; flex-direction: column; gap: 8px">
+<video src="{{v.src}}" poster="{{v.poster}}" controls="" loop="" playsinline="" preload="metadata" aria-label="Engine motion animation" style="display: block; width: 100%; max-width: 100%; height: auto; background: #FFFFFF; border: 1px solid #C9D1D6"></video>
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #55626B">{{v.cap}}</figcaption>
+</figure>
+</sc-for>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 32px 24px; align-items: start">
+<sc-for list="{{p.images}}" as="im" hint-placeholder-count="3">
+<figure style="margin: 0; min-width: 0; grid-column: {{im.span}}; display: flex; flex-direction: column; gap: 10px">
+<div style="height: {{im.h}}; box-sizing: border-box; padding: 16px; background: #FFFFFF; border: 1px solid #C9D1D6; display: flex; align-items: center; justify-content: center">
+<img src="{{im.src}}" alt="{{im.alt}}" style="display: block; max-width: 100%; max-height: 100%; width: auto; height: auto">
+</div>
+<figcaption style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #55626B">{{im.cap}}</figcaption>
+</figure>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<!-- EXPERIENCE -->
+<sc-if value="{{ isExperience }}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 1120px; margin: 0 auto; padding: 72px 24px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #55626B">Experience</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 40px; line-height: 1.1; letter-spacing: -0.02em">Where I have worked</h2>
+</div>
+<a href="./assets/6b37a96f9539b725e8512b07adb5e974.pdf" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 1px solid #10181D; border-radius: 2px; background: #10181D; color: #F2F4F5; font-family: 'JetBrains Mono', monospace; font-size: 14px; text-decoration: none">Download resume (PDF)</a>
+</div>
+<div style="max-width: 1120px; margin: 0 auto; padding: 24px 24px 56px; box-sizing: border-box; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 2px solid #10181D"><div style="flex: 0 0 180px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #55626B">Aug 2026 to present</div><div style="flex: 1 1 320px; min-width: 0"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px">Data Center Technician, Microsoft</div><ul style="margin: 8px 0 0; padding-left: 20px; max-width: 640px; color: #3B4852; display: flex; flex-direction: column; gap: 6px"><li>Maintain 50+ liquid-cooled servers on rack-level Coolant Distribution Units (CDUs), servicing thermal management systems and mechanical assemblies.</li><li>Run 15+ daily end-to-end diagnostics and hardware replacements across server and network infrastructure in large-scale production.</li></ul></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid #C9D1D6"><div style="flex: 0 0 180px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #55626B">Oct 2024 to May 2025</div><div style="flex: 1 1 320px; min-width: 0"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px">Software Engineering Intern, Chiron Technology Services, Inc.</div><ul style="margin: 8px 0 0; padding-left: 20px; max-width: 640px; color: #3B4852; display: flex; flex-direction: column; gap: 6px"><li>Designed and built an internal IP management system for 100+ entries, improving operational workflows by 25% and speeding troubleshooting across teams.</li><li>Iterated across project cycles to improve system performance by 20%; wrote 5+ technical communication assets that cut cross-functional cycle time by 15%.</li></ul></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid #C9D1D6"><div style="flex: 0 0 180px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #55626B">Aug 2026 to present</div><div style="flex: 1 1 320px; min-width: 0"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px">Project Lead, Terrapin Rocket Team</div><ul style="margin: 8px 0 0; padding-left: 20px; max-width: 640px; color: #3B4852; display: flex; flex-direction: column; gap: 6px"><li>Lead the team's first in-house nose cone project, moving from commercial parts to custom fabrication through structural, material and aerodynamic research.</li><li>Designed a custom load-cell spring element and housing in CAD; used FEA to evaluate deformation, stress distribution and maximum-strain regions.</li></ul></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid #C9D1D6"><div style="flex: 0 0 180px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #55626B">Aug 2022 to May 2025</div><div style="flex: 1 1 320px; min-width: 0"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px">Team Leader, FIRST Robotics Team</div><ul style="margin: 8px 0 0; padding-left: 20px; max-width: 640px; color: #3B4852; display: flex; flex-direction: column; gap: 6px"><li>Led a 15-member team to 1st place in the Hopper Division at the FIRST Robotics World Championship, coordinating design, fabrication and troubleshooting.</li><li>Engineered a robotic coral intake and scoring system with compliant star wheels, beam-break sensors and a passive delivery mechanism for multi-height placement.</li></ul></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 24px 0; border-top: 1px solid #C9D1D6; border-bottom: 1px solid #C9D1D6"><div style="flex: 0 0 180px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #55626B">Expected May 2029</div><div style="flex: 1 1 320px; min-width: 0"><div style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 22px">B.S. Mechanical Engineering, University of Maryland, College Park</div><p style="margin: 6px 0 0; max-width: 640px; color: #3B4852">James Clark School of Engineering. Alpha Omega Epsilon (engineering sorority). Relevant coursework: Statics, Mechanics, Dynamics, Engineering and Design, MATLAB.</p></div></div>
+</div>
+<div style="background: #E6EAEC; border-top: 1px solid #C9D1D6; border-bottom: 1px solid #C9D1D6">
+<div style="max-width: 1120px; margin: 0 auto; padding: 56px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 32px 64px">
+<div style="flex: 0 1 300px; min-width: 0"><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 32px; line-height: 1.1; letter-spacing: -0.02em">Skills</h2></div>
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 14px 0; border-top: 2px solid #10181D"><div style="flex: 0 0 200px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #55626B">Design and simulation</div><div style="flex: 1 1 280px; min-width: 0">SolidWorks, CAD, finite element analysis (FEA), Ansys Granta EduPack eco audits</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 14px 0; border-top: 1px solid #B3BDC4"><div style="flex: 0 0 200px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #55626B">Fabrication and testing</div><div style="flex: 1 1 280px; min-width: 0">Laser cutting, 3D printing (PLA), wood joinery, load-to-failure testing</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 14px 0; border-top: 1px solid #B3BDC4"><div style="flex: 0 0 200px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #55626B">Embedded and hardware</div><div style="flex: 1 1 280px; min-width: 0">ESP32, Arduino, H-bridge/PWM motor control, sensor integration, electromechanical troubleshooting, server hardware assembly</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 32px; padding: 14px 0; border-top: 1px solid #B3BDC4; border-bottom: 1px solid #B3BDC4"><div style="flex: 0 0 200px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #55626B">Programming</div><div style="flex: 1 1 280px; min-width: 0">Python, C++, JavaScript, MATLAB</div></div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- CONTACT -->
+<sc-if value="{{ isContact }}" hint-placeholder-val="{{ false }}">
+<div style="max-width: 1120px; margin: 0 auto; padding: 88px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-end">
+<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #55626B">Contact</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(36px, 6vw, 64px); line-height: 1.05; letter-spacing: -0.025em; text-wrap: balance">Let's talk about mechanical design, analysis and testing.</h2>
+<p style="margin: 0; max-width: 520px; font-size: 18px; color: #3B4852">I am seeking engineering internship and co-op opportunities.</p>
+</div>
+<div style="flex: 0 1 380px; min-width: 0; width: 100%; font-size: 15px">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 2px solid #10181D"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #55626B">Email</span><span style="text-align: right; overflow-wrap: anywhere">aryanka.shres@gmail.com</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid #C9D1D6"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #55626B">Phone</span><span style="text-align: right">301-642-1775</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid #C9D1D6; border-bottom: 1px solid #C9D1D6"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #55626B">Location</span><span style="text-align: right">Hanover, MD 21076</span></div>
+</div>
+</div>
+</sc-if>
+
+</div>
+
+<!-- Footer -->
+<div style="border-top: 1px solid #C9D1D6">
+<div style="max-width: 1120px; margin: 0 auto; padding: 20px 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #55626B">
+<span>Aryanka Shrestha</span>
+<span>University of Maryland / B.S. Mechanical Engineering / May 2029</span>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1D4ED8","options":["#1D4ED8","#0E7490","#C2410C"]},"$preview":{"width":1280,"height":1400}}'>
+class Component extends DCLogic {
+renderVals() {
+const tab = this.state.tab ?? 'about';
+const f = this.state.filter ?? 'All';
+const accent = this.props.accent ?? '#1D4ED8';
+const all = [{"tag": "Mechanical", "when": "May 2026", "course": "ENME 272, team", "name": "Two-cylinder in-line nitro engine", "blurb": "Team CAD project in SolidWorks: a virtual RC-car engine assembly with reciprocating pistons, rotating shafts, timing gears and valve motion.", "result": "FEA of the piston head at 10 MPa at top dead center gave 264.9 MPa peak von Mises stress against a 275 MPa yield strength. The result is near yield and needs further validation.", "stack": "SolidWorks / Motion study / FEA / 6061-T6 aluminum", "m1l": "BOM entries", "m1v": "33", "m2l": "Peak von Mises stress", "m2v": "264.9 MPa", "m3l": "Piston head displacement", "m3v": "0.02892 mm", "details": [{"l": "Project objective", "t": "Develop a virtual RC-car engine assembly integrating reciprocating pistons, rotating shafts, timing gears and valve motion."}, {"l": "Engineering approach", "t": "Used concentric, gear and cam mates to coordinate motion; subassemblies reduced assembly complexity."}, {"l": "Deliverables", "t": "33 numbered BOM entries, dimensioned drawings, motion animation and team finite element studies."}, {"l": "Piston head, 10 MPa at top dead center", "t": "Peak von Mises stress 264.9 MPa and displacement 0.02892 mm. Reported yield strength: 275 MPa. Fixed arm joint. Near-yield result requires further validation."}, {"l": "Engine motion", "t": "Original 10-second animation. A rotary motor drives the crankshaft; gear and cam mates synchronize pistons, timing gears and valve motion."}], "tables": [{"title": "Finite element results, 6061-T6 aluminum, default mesh", "grid": "repeat(4, minmax(0, 1fr))", "cells": [{"v": "Component", "bg": "#E6EAEC", "font": "'JetBrains Mono', monospace", "w": "500"}, {"v": "Load", "bg": "#E6EAEC", "font": "'JetBrains Mono', monospace", "w": "500"}, {"v": "Peak stress", "bg": "#E6EAEC", "font": "'JetBrains Mono', monospace", "w": "500"}, {"v": "Displacement", "bg": "#E6EAEC", "font": "'JetBrains Mono', monospace", "w": "500"}, {"v": "Piston head", "bg": "transparent", "font": "Inter, system-ui, sans-serif", "w": "400"}, {"v": "10 MPa", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "264.9 MPa", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "0.02892 mm", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "Piston", "bg": "transparent", "font": "Inter, system-ui, sans-serif", "w": "400"}, {"v": "0.2 MPa", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "5.299 MPa", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "0.0005784 mm", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "Liner", "bg": "transparent", "font": "Inter, system-ui, sans-serif", "w": "400"}, {"v": "0.2 MPa", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "0.1793 MPa", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "0.000001676 mm", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}]}], "images": [{"src": "./assets/f09eacb0d8785c85ab3c4bc4131bc77f.jpg", "alt": "CAD of the assembled two-cylinder engine on its base plate", "cap": "Assembled engine", "span": "auto", "h": "400px"}, {"src": "./assets/1608a988a9f27c5da1f578a7d4799259.jpg", "alt": "Exploded view of the engine assembly showing pistons, crankshaft, gears and housing", "cap": "Exploded assembly", "span": "auto", "h": "400px"}, {"src": "./assets/6809bb23a9c10d1fec674713145149dc.jpg", "alt": "SolidWorks von Mises stress plot of the piston head at 10 MPa", "cap": "Piston head: von Mises stress at 10 MPa, peak 264.9 MPa", "span": "auto", "h": "400px"}, {"src": "./assets/ac8c0c36b18f80b9f4a56bc65e7706b1.jpg", "alt": "SolidWorks displacement plot of the piston head at 10 MPa", "cap": "Piston head: displacement at 10 MPa, peak 0.02892 mm", "span": "auto", "h": "400px"}], "videos": [{"src": "./assets/3edb6362278e166ab176b5aa830eb6fe.mp4", "poster": "./assets/53332839ad70b6849121900eb0aeac8b.jpg", "cap": "Engine motion: original 10-second animation. A rotary motor drives the crankshaft; gear and cam mates synchronize pistons, timing gears and valve motion."}]}, {"tag": "Structures", "when": "May 2026", "course": "ENES 102, team", "name": "Oak truss: design and test to failure", "blurb": "Team structural design project: maximize strength-to-weight efficiency while meeting dimensional and material constraints.", "result": "The truss failed at 622 lbf, 33.8% below the 939.2 lbf prediction. The wood fractured at a predicted critical gusset while the adhesive stayed intact.", "stack": "SolidWorks / Oak / Gusseted joints / Load-to-failure test", "m1l": "Size", "m1v": "22.7 in x 7.0 in", "m2l": "Predicted vs measured failure", "m2v": "939.2 vs 622 lbf", "m3l": "Measured strength-to-weight", "m3v": "719.1", "details": [{"l": "Project objective", "t": "Maximize strength-to-weight efficiency while meeting dimensional and material constraints."}, {"l": "Design approach", "t": "Symmetric triangulation transfers loads primarily through axial member forces. Larger gussets reinforce critical joints."}, {"l": "Team analysis", "t": "Evaluated member tension, Euler buckling and adhesive shear. Predicted governing load: 939.2 lbf at critical gussets."}, {"l": "Failure investigation", "t": "Failure occurred at a predicted critical gusset, but the wood fractured while the adhesive remained intact."}, {"l": "Design improvements", "t": "Measured load was 33.8% below prediction. Include gusset wood strength in the model and improve fabrication symmetry."}], "tables": [{"title": "Predicted vs measured, tested May 1, 2026", "grid": "repeat(3, minmax(0, 1fr))", "cells": [{"v": "Result", "bg": "#E6EAEC", "font": "'JetBrains Mono', monospace", "w": "500"}, {"v": "Predicted", "bg": "#E6EAEC", "font": "'JetBrains Mono', monospace", "w": "500"}, {"v": "Measured", "bg": "#E6EAEC", "font": "'JetBrains Mono', monospace", "w": "500"}, {"v": "Failure load", "bg": "transparent", "font": "Inter, system-ui, sans-serif", "w": "400"}, {"v": "939.2 lbf", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "622 lbf", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "Strength-to-weight", "bg": "transparent", "font": "Inter, system-ui, sans-serif", "w": "400"}, {"v": "not reported", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "719.1", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "Weight", "bg": "transparent", "font": "Inter, system-ui, sans-serif", "w": "400"}, {"v": "not reported", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "0.865 lbf", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}]}], "images": [{"src": "./assets/2adb08fb073aad77beedad0e6a39e83a.jpg", "alt": "CAD side view of the oak truss with gusseted joints", "cap": "Truss CAD model: 22.7 in long, 7.0 in high", "span": "auto", "h": "400px"}, {"src": "./assets/0001fa8329f6b290f3ada5741c932d73.jpg", "alt": "The fabricated oak truss on a dark bench", "cap": "Fabricated oak truss, 0.865 lbf measured weight", "span": "auto", "h": "400px"}, {"src": "./assets/f2184c7c987f757179a118f44b028e50.jpg", "alt": "Dimensioned drawing of the truss with detail views A and B", "cap": "Dimensioned drawing with details A and B", "span": "1 / -1", "h": "520px"}, {"src": "./assets/96f666b8177a888e99733f8895e55357.jpg", "alt": "Load versus position curve from the truss test with the test data table", "cap": "Test record: load vs position, peak 622 lbf, May 1, 2026", "span": "1 / -1", "h": "680px"}], "videos": []}, {"tag": "Structures", "when": "Nov 2026", "course": "ENES 220, team", "name": "Pine I-beam: design optimization", "blurb": "Team design of a lightweight pine beam for three-point bending. I and box cross-sections were compared, and web and flange dimensions were varied in a spreadsheet to balance failure loads within 20% while minimizing weight.", "result": "The beam failed at 1,071 lbf with a flange crack directly under the load, 51.5% below the 2,207 lbf prediction. Next step: check as-built dimensions and wood variability.", "stack": "SolidWorks / Spreadsheet model / Pine / Three-point bend test", "m1l": "Predicted vs measured failure", "m1v": "2,207 vs 1,071 lbf", "m2l": "Strength-to-weight", "m2v": "3,728 vs 1,863", "m3l": "Predicted max deflection", "m3v": "0.152 in", "details": [{"l": "Design approach", "t": "Compared I and box cross-sections; varied web and flange dimensions in a spreadsheet to balance failure loads within 20% while minimizing weight."}, {"l": "Predicted deflection", "t": "0.152 in maximum deflection, with a predicted strength-to-weight ratio of 3,728."}, {"l": "Engineering takeaway", "t": "Failure occurred directly under the applied load. The measured peak was 51.5% below prediction."}], "tables": [{"title": "Predicted failure loads", "grid": "repeat(2, minmax(0, 1fr))", "cells": [{"v": "Mode", "bg": "#E6EAEC", "font": "'JetBrains Mono', monospace", "w": "500"}, {"v": "Failure load", "bg": "#E6EAEC", "font": "'JetBrains Mono', monospace", "w": "500"}, {"v": "Flexure", "bg": "transparent", "font": "Inter, system-ui, sans-serif", "w": "400"}, {"v": "2,366 lbf", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "Wood shear", "bg": "transparent", "font": "Inter, system-ui, sans-serif", "w": "400"}, {"v": "2,352 lbf", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "Adhesive shear", "bg": "transparent", "font": "Inter, system-ui, sans-serif", "w": "400"}, {"v": "2,207 lbf", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}]}, {"title": "Predicted vs measured, tested Nov 20, 2026", "grid": "repeat(3, minmax(0, 1fr))", "cells": [{"v": "Result", "bg": "#E6EAEC", "font": "'JetBrains Mono', monospace", "w": "500"}, {"v": "Predicted", "bg": "#E6EAEC", "font": "'JetBrains Mono', monospace", "w": "500"}, {"v": "Measured", "bg": "#E6EAEC", "font": "'JetBrains Mono', monospace", "w": "500"}, {"v": "Failure load", "bg": "transparent", "font": "Inter, system-ui, sans-serif", "w": "400"}, {"v": "2,207 lbf", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "1,071 lbf", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "Strength-to-weight", "bg": "transparent", "font": "Inter, system-ui, sans-serif", "w": "400"}, {"v": "3,728", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "1,863", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "Failure mode", "bg": "transparent", "font": "Inter, system-ui, sans-serif", "w": "400"}, {"v": "Adhesive shear", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "Flange crack", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}]}], "images": [{"src": "./assets/9b6078a6a1eaa4891162ed907d55c9a9.jpg", "alt": "Technical drawing of the pine I-beam with isometric, top, front and side views", "cap": "Final geometry and technical drawing (pine flanges and web, glued)", "span": "auto", "h": "400px"}, {"src": "./assets/329fb1cf1b53c4b028fd1366dbf8f10e.jpg", "alt": "Predicted deflection curve along the 20 inch span", "cap": "Predicted deflection along the span, 0.152 in maximum", "span": "auto", "h": "400px"}, {"src": "./assets/d5023ede3a58f53881903edac4f04fca.jpg", "alt": "Experimental load versus position curve from the beam test with the test data table", "cap": "Experimental load-deflection curve, peak 1,071 lbf", "span": "1 / -1", "h": "680px"}, {"src": "./assets/dff0bc9ba31bfa29783d2e8fc8abc287.jpg", "alt": "Two close-up photos of a cracked pine beam flange", "cap": "Observed flange fracture", "span": "1 / -1", "h": "520px"}], "videos": []}, {"tag": "Mechatronics", "when": "Jan 2026", "course": "ENES 100, Team Guido", "name": "Autonomous robotic vehicle", "blurb": "Team design project. Mission: identify a block's material and weight class, lift it and navigate an obstacle course. Dual gearmotors with H-bridge control, ultrasonic sensing and force sensing handle weight classification.", "result": "Propulsion modeling predicted 0.20 m/s and the vehicle measured 0.47 m/s, 2.35 times the design estimate. Lower rolling resistance and operation nearer no-load speed were proposed explanations; neither was isolated experimentally.", "stack": "ESP32 / H-bridge PWM / NiMH battery / CAD / Laser-cut plywood / PLA", "m1l": "Gear reduction", "m1v": "250:1", "m2l": "Modeled vs measured speed", "m2v": "0.20 vs 0.47 m/s", "m3l": "Battery", "m3v": "12 V, 2 Ah NiMH", "details": [{"l": "Mission objective", "t": "Identify a block's material and weight class, lift it and navigate an obstacle course."}, {"l": "System architecture", "t": "Dual gearmotors with H-bridge control; ultrasonic sensing and force-sensing instrumentation for weight classification."}, {"l": "Fabrication methods", "t": "Laser-cut 3 to 4 mm plywood for the chassis; 3D-printed PLA supports, sensor holders and motor mounts. Bonded wooden joints and used screws for mechanical attachments."}, {"l": "Design constraints", "t": "Maximum vehicle height: 184 mm. Scooper footprint at least 110 x 110 mm. Maintain stability during turns and allow access to integrated electronics."}, {"l": "Propulsion sizing", "t": "Calculated torque requirement 0.199 N·cm with a 250:1 gear reduction. Sized from rolling resistance force, torque = force x wheel radius, angular speed = v / r, and RPM = 60ω / (2π)."}, {"l": "Engineering interpretation", "t": "Measured speed was 2.35 times the design estimate. Lower rolling resistance and operation nearer no-load speed were proposed explanations; neither was isolated experimentally."}, {"l": "Power architecture", "t": "12 V, 2 Ah NiMH battery (24 Wh nominal energy). Voltage regulation and a shared ground support the motor driver and electronics."}, {"l": "Motor control", "t": "ESP32 sends pulse-width modulation (PWM) and direction signals to the H-bridge; independent motor directions enable differential steering."}, {"l": "Sensing and control", "t": "Two ultrasonic sensors and force-sensing instrumentation support material and weight classification. An Aruco marker supports external position tracking."}, {"l": "Safety", "t": "Design specified an emergency kill switch and isolation of high-current motor circuits."}], "tables": [{"title": "Model-to-test comparison", "grid": "repeat(3, minmax(0, 1fr))", "cells": [{"v": "Parameter", "bg": "#E6EAEC", "font": "'JetBrains Mono', monospace", "w": "500"}, {"v": "Model", "bg": "#E6EAEC", "font": "'JetBrains Mono', monospace", "w": "500"}, {"v": "Test", "bg": "#E6EAEC", "font": "'JetBrains Mono', monospace", "w": "500"}, {"v": "Linear speed", "bg": "transparent", "font": "Inter, system-ui, sans-serif", "w": "400"}, {"v": "0.20 m/s", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "0.47 m/s", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "Angular speed", "bg": "transparent", "font": "Inter, system-ui, sans-serif", "w": "400"}, {"v": "3.94 rad/s", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "9.25 rad/s", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "Motor speed", "bg": "transparent", "font": "Inter, system-ui, sans-serif", "w": "400"}, {"v": "37.6 RPM", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}, {"v": "88.3 RPM", "bg": "transparent", "font": "'JetBrains Mono', monospace", "w": "400"}]}], "images": [{"src": "./assets/e1569f2672411f94934027880aad3b6e.jpg", "alt": "CAD of the autonomous vehicle with wheels, chassis and scoop", "cap": "Final CAD assembly, team model", "span": "auto", "h": "400px"}, {"src": "./assets/5aaebf38b653f126d676445d4381f7f1.jpg", "alt": "Three close-up CAD views of the wheel support, sensor scoop and electronics bay", "cap": "Detail views: wheel support, sensor scoop and electronics bay", "span": "auto", "h": "400px"}, {"src": "./assets/f6ac8cb566cc772e4d881ea6676de0c3.jpg", "alt": "Dimensioned technical drawing of the M-wheel support", "cap": "Custom component: M-wheel support, dimensioned technical drawing (MS9, p. 29)", "span": "1 / -1", "h": "520px"}, {"src": "./assets/ecaf47fd4f56f33cc0da298cad5b4894.jpg", "alt": "CAD of a 3D-printed PLA motor mount", "cap": "PLA motor mount (MS9, p. 8)", "span": "auto", "h": "400px"}, {"src": "./assets/206765bd3f943bc5e74ced0563a6fa25.jpg", "alt": "CAD of the motor mounting plate", "cap": "Motor mounting plate (MS9, p. 8)", "span": "auto", "h": "400px"}, {"src": "./assets/648b8cf880a561f096407ba6f115764e.jpg", "alt": "CAD of the laser-cut plywood chassis base", "cap": "Laser-cut plywood chassis: staged assembly, stage 1 (MS9, p. 4)", "span": "auto", "h": "400px"}, {"src": "./assets/e7bc30336baa847fa499e20b23f6bf51.jpg", "alt": "CAD of the laser-cut plywood chassis with sides added", "cap": "Laser-cut plywood chassis: staged assembly, stage 2 (MS9, p. 4)", "span": "auto", "h": "400px"}, {"src": "./assets/2221dbe929889b5df88bca966e42f95d.jpg", "alt": "Motor performance curve showing speed, current, power and efficiency against torque", "cap": "Original motor curve (MS9 report, p. 19)", "span": "1 / -1", "h": "680px"}, {"src": "./assets/ecc3f196a135f467277fa8cc6ee394d6.jpg", "alt": "Circuit schematic with ESP32, motor driver, two ultrasonic sensors, force sensor and kill switch", "cap": "Circuit schematic: ESP32, motor driver, two ultrasonic sensors, force sensor and kill switch", "span": "1 / -1", "h": "520px"}], "videos": []}];
+const tabs = [['about', 'About'], ['projects', 'Projects'], ['experience', 'Experience'], ['contact', 'Contact']].map(([id, label]) => ({
+label,
+pick: () => this.setState({ tab: id, project: null }),
+current: id === tab ? 'page' : 'false',
+line: id === tab ? accent : 'transparent',
+fg: id === tab ? '#10181D' : '#55626B'
+}));
+const filters = ['All', 'Mechanical', 'Structures', 'Mechatronics'].map((n) => ({
+label: n,
+pick: () => this.setState({ filter: n }),
+bg: n === f ? '#10181D' : 'transparent',
+fg: n === f ? '#F2F4F5' : '#10181D',
+pressed: n === f ? 'true' : 'false'
+}));
+const whatIDo = [
+['01', 'CAD and drawings', 'SolidWorks assemblies, motion studies, exploded views and dimensioned drawings.'],
+['02', 'Simulation and analysis', 'SolidWorks FEA, Euler buckling, shear and tension checks, and beam deflection.'],
+['03', 'Manufacturing', 'Laser-cut plywood, FDM printing in PLA, wood joinery, and screw and glue assembly.'],
+['04', 'Electronics and control', 'ESP32, H-bridge PWM drive, ultrasonic and force sensing, and kill-switch safety.'],
+['05', 'Testing and validation', 'Load-to-failure tests on a truss and an I-beam, with model-versus-test analysis.'],
+['06', 'Sustainability', 'Ansys Granta EduPack eco audit of a complete vehicle.']
+].map(([n, title, text]) => ({ n, title, text }));
+const proj = this.state.project;
+const covers = [0, 1, 0, 0];
+const summaries = [
+'RC-car engine assembly in SolidWorks, with a motion study and FEA of the piston head.',
+'Designed, built and tested to failure: 622 lbf measured against 939.2 lbf predicted.',
+'Pine beam optimized in a spreadsheet and tested in three-point bending.',
+'ESP32-driven vehicle that classifies and lifts blocks, with propulsion modeling and circuit design.'
+];
+const cards = all.map((p, i) => ({
+...p,
+thumb: p.images[covers[i]].src,
+thumbAlt: p.images[covers[i]].alt,
+summary: summaries[i],
+ariaLabel: 'Learn more about ' + p.name,
+open: () => this.setState({ project: i })
+})).filter((p) => f === 'All' || p.tag === f);
+return {
+accent, tabs, filters, whatIDo, cards,
+detailList: proj != null && all[proj] ? [all[proj]] : [],
+backToProjects: () => this.setState({ project: null }),
+isProjectsIndex: tab === 'projects' && proj == null,
+isProjectDetail: tab === 'projects' && proj != null,
+isAbout: tab === 'about',
+isExperience: tab === 'experience',
+isContact: tab === 'contact',
+goContact: () => this.setState({ tab: 'contact' }),
+goProjects: () => this.setState({ tab: 'projects' })
+};
+}
+}
+</script>
+</body>
+</html>
